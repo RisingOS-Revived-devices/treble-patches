@@ -1,0 +1,63 @@
+From 5e8f746e31827e7b5f874a4046de0205bdb07506 Mon Sep 17 00:00:00 2001
+From: Hecheng Yu <kde-yyds@qq.com>
+Date: Fri, 8 Aug 2025 16:02:44 +0800
+Subject: [PATCH 49/49] -
+
+---
+ .../src/com/android/systemui/biometrics/UdfpsController.java  | 4 ++--
+ .../core/java/com/android/server/biometrics/AuthService.java  | 2 +-
+ .../sensors/fingerprint/aidl/FingerprintProvider.java         | 3 ++-
+ 3 files changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsController.java b/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsController.java
+index bbf03ad8f..9ec97cd14 100644
+--- a/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsController.java
++++ b/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsController.java
+@@ -260,7 +260,7 @@ public class UdfpsController implements DozeReceiver, Dumpable {
+     private boolean mSmartPixelsOnPowerSave;
+ 
+     private boolean mNightDisplayActivated;
+-    private ColorDisplayManager mColorDisplayManager;
++//    private ColorDisplayManager mColorDisplayManager;
+ 
+     @VisibleForTesting
+     public static final VibrationAttributes UDFPS_VIBRATION_ATTRIBUTES =
+@@ -925,7 +925,7 @@ public class UdfpsController implements DozeReceiver, Dumpable {
+             updateUdfpsAnimation();
+             mConfigurationController.addCallback(mConfigurationListener);
+         }
+-        mColorDisplayManager = mContext.getSystemService(ColorDisplayManager.class);
++//        mColorDisplayManager = mContext.getSystemService(ColorDisplayManager.class);
+     }
+ 
+     private void updateUdfpsAnimation() {
+diff --git a/services/core/java/com/android/server/biometrics/AuthService.java b/services/core/java/com/android/server/biometrics/AuthService.java
+index 3f6c47654..41bf83745 100644
+--- a/services/core/java/com/android/server/biometrics/AuthService.java
++++ b/services/core/java/com/android/server/biometrics/AuthService.java
+@@ -1098,7 +1098,7 @@ public class AuthService extends SystemService {
+                 ? modality : (modality & ~BiometricAuthenticator.TYPE_CREDENTIAL);
+     }
+ 
+-    static public int[] dynamicUdfpsProps(Context ctxt) {
++    public int[] dynamicUdfpsProps(Context ctxt) {
+         DisplayManager mDM = (DisplayManager) ctxt.getSystemService(Context.DISPLAY_SERVICE);
+         Point displayRealSize = new Point();
+         DisplayMetrics displayMetrics = new DisplayMetrics();
+diff --git a/services/core/java/com/android/server/biometrics/sensors/fingerprint/aidl/FingerprintProvider.java b/services/core/java/com/android/server/biometrics/sensors/fingerprint/aidl/FingerprintProvider.java
+index ec3a2e7e0..185788697 100644
+--- a/services/core/java/com/android/server/biometrics/sensors/fingerprint/aidl/FingerprintProvider.java
++++ b/services/core/java/com/android/server/biometrics/sensors/fingerprint/aidl/FingerprintProvider.java
+@@ -283,7 +283,8 @@ public class FingerprintProvider implements IBinder.DeathRecipient, ServiceProvi
+             android.util.Log.e("PHH-Enroll", " - " + loc.sensorLocationX + ", " + loc.sensorLocationY + ", " +loc.sensorRadius + ", disp =" + loc.display + ", shape " + loc.sensorShape);
+         }
+         if (prop.sensorLocations.length == 1 && prop.sensorLocations[0].sensorLocationX == 0) {
+-            int[] otherValues = com.android.server.biometrics.AuthService.dynamicUdfpsProps(mContext);
++            com.android.server.biometrics.AuthService authService = new com.android.server.biometrics.AuthService(mContext);
++            int[] otherValues = authService.dynamicUdfpsProps(mContext);
+             if (otherValues.length > 0) {
+                 SensorLocation loc = new SensorLocation();
+                 loc.sensorLocationX = otherValues[0];
+-- 
+2.50.1
+

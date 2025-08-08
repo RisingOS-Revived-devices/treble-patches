@@ -1,0 +1,25 @@
+From c60280c6f3190c2203a0f8f5da0c3909d0c91d77 Mon Sep 17 00:00:00 2001
+From: Hecheng Yu <kde-yyds@qq.com>
+Date: Fri, 8 Aug 2025 09:25:50 +0800
+Subject: [PATCH 9/9] -
+
+---
+ target/product/handheld_product.mk | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/target/product/handheld_product.mk b/target/product/handheld_product.mk
+index 7a37338..b76d4ef 100644
+--- a/target/product/handheld_product.mk
++++ b/target/product/handheld_product.mk
+@@ -22,6 +22,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/media_product.mk)
+ 
+ # /product packages
+ PRODUCT_PACKAGES += \
++    Camera2 \
++    Aperture \
+     Calendar \
+     Contacts \
+     DeskClock \
+-- 
+2.50.1
+

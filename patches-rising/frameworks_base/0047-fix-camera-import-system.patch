@@ -1,0 +1,26 @@
+From 847e9347af0567639aabfcc7067e1d6472adc394 Mon Sep 17 00:00:00 2001
+From: papacu <papacu@apapacu.papacu>
+Date: Mon, 16 Jun 2025 02:21:50 +0000
+Subject: [PATCH 47/49] fix camera import system
+
+---
+ core/java/android/hardware/Camera.java | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/core/java/android/hardware/Camera.java b/core/java/android/hardware/Camera.java
+index ce50ebfba..d755c00f1 100644
+--- a/core/java/android/hardware/Camera.java
++++ b/core/java/android/hardware/Camera.java
+@@ -69,6 +69,9 @@ import java.util.LinkedHashMap;
+ import java.util.List;
+ import java.util.Objects;
+ 
++import android.os.SystemProperties;
++
++
+ /**
+  * The Camera class is used to set image capture settings, start/stop preview,
+  * snap pictures, and retrieve frames for encoding for video.  This class is a
+-- 
+2.50.1
+

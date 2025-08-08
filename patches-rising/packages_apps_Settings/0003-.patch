@@ -1,0 +1,27 @@
+From 631bcd2d209edc676f22405d375db10d74a7f8b2 Mon Sep 17 00:00:00 2001
+From: Hecheng Yu <kde-yyds@qq.com>
+Date: Fri, 8 Aug 2025 09:11:42 +0800
+Subject: [PATCH 3/5] -
+
+---
+ res/values/strings.xml | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/res/values/strings.xml b/res/values/strings.xml
+index 6d50f91..4d4765c 100644
+--- a/res/values/strings.xml
++++ b/res/values/strings.xml
+@@ -2573,6 +2573,10 @@
+     <string name="wifi_use_system_certs">Use system certificates</string>
+     <!-- Menu option for not providing an EAP user certificate -->
+     <string name="wifi_do_not_provide_eap_user_cert">Do not provide</string>
++    <!-- Menu option for not validating the EAP server -->
++    <string name="wifi_do_not_validate_eap_server">Do not validate</string>
++    <!-- Warning message displayed if user choses not to validate the EAP server -->
++    <string name="wifi_do_not_validate_eap_server_warning">No certificate specified. Your connection will not be private.</string>
+     <!-- Menu option for Trust On First Use[CHAR_LIMIT=64] -->
+     <string name="wifi_trust_on_first_use">Trust on First Use</string>
+     <!-- Warning message displayed if network name (ssid) is too long -->
+-- 
+2.50.1
+

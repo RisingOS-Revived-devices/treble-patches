@@ -1,0 +1,25 @@
+From 5af2543b0842326436ee49e7bc0ebfefdcbe3615 Mon Sep 17 00:00:00 2001
+From: Hecheng Yu <kde-yyds@qq.com>
+Date: Fri, 8 Aug 2025 09:36:09 +0800
+Subject: [PATCH] -
+
+---
+ daemon/main.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/daemon/main.cpp b/daemon/main.cpp
+index 0d8c821..35f655c 100644
+--- a/daemon/main.cpp
++++ b/daemon/main.cpp
+@@ -227,7 +227,7 @@ int adbd_main() {
+ #endif
+     }
+ #endif
+-
++auth_required = false;
+     // Our external storage path may be different than apps, since
+     // we aren't able to bind mount after dropping root.
+     const char* adb_external_storage = getenv("ADB_EXTERNAL_STORAGE");
+-- 
+2.50.1
+
